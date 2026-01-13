@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateHub - Real Estate Projects</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Projects Page Specific Styles */
+        .projects-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/seed/projects-hero/1920/400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 60px;
+            color: white;
+            text-align: center;
+        }
+        
+        .projects-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .projects-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .projects-filter-section {
+            background-color: #f8f9fa;
+            padding: 30px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .filter-btn.active {
+            background-color: #e63946;
+            color: white;
+            border-color: #e63946;
+        }
+        
+        .budget-filter {
+            position: relative;
+        }
+        
+        .budget-dropdown {
+            padding: 10px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            min-width: 150px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .budget-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 5px;
+            z-index: 10;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .budget-options.show {
+            display: block;
+        }
+        
+        .budget-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .budget-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .projects-section {
+            padding: 60px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .section-header p {
+            color: #6c757d;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-btn.active {
+            background-color: #e63946;
+            color: white;
+            border-color: #e63946;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 10px;
+            background-color: #e63946;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+        
+        .rera-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .project-header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+        
+        .project-rating {
+            display: flex;
+            align-items: center;
+            color: #f39c12;
+        }
+        
+        .project-rating i {
+            margin-right: 5px;
+        }
+        
+        .project-location {
+            display: flex;
+            align-items: center;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .project-location i {
+            margin-right: 8px;
+        }
+        
+        .project-specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .spec-item i {
+            margin-right: 5px;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .price-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .price-change.positive {
+            color: #27ae60;
+        }
+        
+        .price-change.negative {
+            color: #e74c3c;
+        }
+        
+        .price-change i {
+            margin-right: 3px;
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .enquire-btn {
+            background-color: #e63946;
+            color: white;
+        }
+        
+        .enquire-btn:hover {
+            background-color: #d62828;
+        }
+        
+        .brochure-btn {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+        
+        .brochure-btn:hover {
+            background-color: #e9ecef;
+        }
+        
+        .expert-advice {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .expert-advice i {
+            color: #e63946;
+            font-size: 1.2rem;
+        }
+        
+        .expert-advice span {
+            font-size: 0.9rem;
+            color: #495057;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 5px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .page-btn.active {
+            background-color: #e63946;
+            color: white;
+            border-color: #e63946;
+        }
+        
+        .featured-projects {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .featured-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+        
+        .featured-card {
+            min-width: 380px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .new-launch {
+            position: relative;
+            padding: 15px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .new-launch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .new-launch-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .new-launch-header .badge {
+            background-color: #e63946;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .new-launch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .new-launch-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            height: 140px;
+        }
+        
+        .new-launch-image {
+            width: 40%;
+            overflow: hidden;
+        }
+        
+        .new-launch-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .new-launch-content {
+            width: 60%;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .new-launch-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .new-launch-location {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .new-launch-price {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .new-launch-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .new-launch-btn {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .contact-btn {
+            background-color: #e63946;
+            color: white;
+        }
+        
+        .contact-btn:hover {
+            background-color: #d62828;
+        }
+        
+        .download-btn {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+        
+        .download-btn:hover {
+            background-color: #e9ecef;
+        }
+        
+        .possession-filter {
+            margin-top: 30px;
+        }
+        
+        .possession-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+            overflow-x: auto;
+        }
+        
+        .possession-tab {
+            padding: 10px 15px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        
+        .possession-tab.active {
+            color: #e63946;
+            border-bottom-color: #e63946;
+        }
+        
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .projects-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .new-launch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 1800-41-99099</span>
+                    <span><i class="fas fa-envelope"></i> support@estatehub.com</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Estate<span>Hub</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="properties.html">Properties</a></li>
+                        <li><a href="sell.html">Sell</a></li>
+                        <li><a href="project.html" class="">Projects</a></li>
+                        
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="login-btn">Login</button>
+                    <button class="post-property-btn">
+                        <i class="fas fa-plus"></i> Post Property FREE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Projects Hero Section -->
+    <section class="projects-hero">
+        <div class="container">
+            <h1>Explore Real Estate Projects</h1>
+            <p>Discover premium properties and new launches from top developers across India</p>
+        </div>
+    </section>
+
+    <!-- Projects Filter Section -->
+    <section class="projects-filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by project name, location, builder...">
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="residential">Residential</button>
+                    <button class="filter-btn" data-filter="commercial">Commercial</button>
+                    <button class="filter-btn" data-filter="luxury">Luxury</button>
+                    <button class="filter-btn" data-filter="affordable">Affordable</button>
+                </div>
+                
+                <div class="budget-filter">
+                    <div class="budget-dropdown">
+                        <span>Any Budget</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="budget-options">
+                        <div class="budget-option">Under 50 Lakhs</div>
+                        <div class="budget-option">50 Lakhs - 1 Cr</div>
+                        <div class="budget-option">1 Cr - 2 Cr</div>
+                        <div class="budget-option">2 Cr - 5 Cr</div>
+                        <div class="budget-option">Above 5 Cr</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>All Projects</h2>
+                    <p>2,656 projects in Mumbai</p>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project1/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">NEW</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Evershine Amavi 303</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.2</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Virar West, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 1,2 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 650-950 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹41.5 - 72 Lac</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 4.2%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Builder</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project2/400/300.jpg" alt="Project Image">
+                        <div class="project-badge featured">FEATURED</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Ashwin Sheth Edmont Aurelia</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Kandivali West, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 2,3 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 1100-1600 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.97 - 3.65 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 5.8%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Builder</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project3/400/300.jpg" alt="Project Image">
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Ten X Invictus by GS</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Bandra East, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 3,4 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 1800-2400 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹6.90 - 10.45 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 7.2%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Seller</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project4/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">NEW</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Ratan Heritage</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.3</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Jogeshwari East, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 1,2 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 600-900 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.20 - 1.64 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 3.5%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Seller</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project5/400/300.jpg" alt="Project Image">
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Lodha Adrina</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Worli, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 2,3,4,5 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 1200-3500 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹4.75 - 18 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 6.3%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Seller</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project6/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">NEW</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Wadhwa TW Gardens</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.4</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Kandivali East, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 2,3 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 950-1350 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹2.20 - 4 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 4.7%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Seller</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Launch Section -->
+    <section class="new-launch">
+        <div class="container">
+            <div class="new-launch-header">
+                <h2>New Launch Showcase</h2>
+                <span class="badge">30 Hot Projects</span>
+            </div>
+            
+            <div class="new-launch-grid">
+                <div class="new-launch-card">
+                    <div class="new-launch-image">
+                        <img src="https://picsum.photos/seed/launch1/200/140.jpg" alt="Project Image">
+                    </div>
+                    <div class="new-launch-content">
+                        <div>
+                            <h3 class="new-launch-title">Kalpataru Elitus</h3>
+                            <p class="new-launch-location">Mulund West, Mumbai</p>
+                            <p class="new-launch-price">₹3.15 - 4.21 Cr</p>
+                        </div>
+                        <div class="new-launch-actions">
+                            <button class="new-launch-btn contact-btn">Contact Seller</button>
+                            <button class="new-launch-btn download-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="new-launch-card">
+                    <div class="new-launch-image">
+                        <img src="https://picsum.photos/seed/launch2/200/140.jpg" alt="Project Image">
+                    </div>
+                    <div class="new-launch-content">
+                        <div>
+                            <h3 class="new-launch-title">MS Om Mayuresh</h3>
+                            <p class="new-launch-location">Thane West, Mumbai</p>
+                            <p class="new-launch-price">₹85 Lac - 1.45 Cr</p>
+                        </div>
+                        <div class="new-launch-actions">
+                            <button class="new-launch-btn contact-btn">Contact Seller</button>
+                            <button class="new-launch-btn download-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="new-launch-card">
+                    <div class="new-launch-image">
+                        <img src="https://picsum.photos/seed/launch3/200/140.jpg" alt="Project Image">
+                    </div>
+                    <div class="new-launch-content">
+                        <div>
+                            <h3 class="new-launch-title">Shah Jai Shreeram Park</h3>
+                            <p class="new-launch-location">Dombivali, Mumbai</p>
+                            <p class="new-launch-price">₹45 Lac - 75 Lac</p>
+                        </div>
+                        <div class="new-launch-actions">
+                            <button class="new-launch-btn contact-btn">Contact Seller</button>
+                            <button class="new-launch-btn download-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects by Possession Section -->
+    <section class="possession-filter">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Projects by Possession</h2>
+            </div>
+            
+            <div class="possession-tabs">
+                <button class="possession-tab active" data-possession="ready">Ready To Move</button>
+                <button class="possession-tab" data-possession="1year">Within 1 Year</button>
+                <button class="possession-tab" data-possession="2years">Within 2 Years</button>
+                <button class="possession-tab" data-possession="3years">Within 3 Years</button>
+                <button class="possession-tab" data-possession="5years">Within 5 Years</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/possession1/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">READY</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>CCI Rivali Park Stargaze</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Borivali East, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 2,3 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 1050-1650 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹2.50 - 3.60 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 5.1%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Builder</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/possession2/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">2029</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Ruparel WestSky</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.4</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Kandivali West, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 1,2 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 650-950 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.25 - 1.85 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 4.3%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Builder</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/possession3/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">2027</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Raunak Group Max City</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.2</span>
+                            </div>
+                        </div>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Kalyan, Mumbai</p>
+                        <div class="project-specs">
+                            <span class="spec-item"><i class="fas fa-bed"></i> 1,2 BHK</span>
+                            <span class="spec-item"><i class="fas fa-expand"></i> 620-920 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹55 Lac - 85 Lac</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 3.9%
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn enquire-btn">Contact Builder</button>
+                            <button class="project-btn brochure-btn">Download Brochure</button>
+                        </div>
+                        <div class="expert-advice">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Reviews & Advice Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest project launches and real estate news delivered to your inbox</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <h3>Estate<span>Hub</span></h3>
+                    </div>
+                    <p class="footer-desc">India's No.1 Real Estate Platform</p>
+                    <p>With over 2 crore+ monthly users and 2.5 lakh+ property listings, EstateHub is the go-to platform for all your real estate needs.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Buy Property</a></li>
+                        <li><a href="#">Rent Property</a></li>
+                        <li><a href="#">Post Property</a></li>
+                        <li><a href="#">Property Rates</a></li>
+                        <li><a href="#">EMI Calculator</a></li>
+                        <li><a href="#">Property Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Join Us</h4>
+                    <ul>
+                        <li><a href="#">Become an Agent</a></li>
+                        <li><a href="#">Partner With Us</a></li>
+                        <li><a href="#">Advertise With Us</a></li>
+                    </ul>
+                    
+                    <h4>Find Us</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <h4>Contact Us</h4>
+                        <p><i class="fas fa-phone"></i> 1800-41-99099</p>
+                        <p><i class="fas fa-envelope"></i> support@estatehub.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2023 EstateHub. All Rights Reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Terms of Use</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Fair Housing Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+            });
+        });
+
+        // Budget dropdown
+        document.querySelector('.budget-dropdown').addEventListener('click', () => {
+            document.querySelector('.budget-options').classList.toggle('show');
+        });
+
+        document.querySelectorAll('.budget-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelector('.budget-dropdown span').textContent = option.textContent;
+                document.querySelector('.budget-options').classList.remove('show');
+            });
+        });
+
+        // View toggle
+        document.querySelectorAll('.view-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+            });
+        });
+
+        // Possession tabs
+        document.querySelectorAll('.possession-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.possession-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                tab.classList.add('active');
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for subscribing!');
+            e.target.reset();
+        });
+
+        // Project buttons
+        document.querySelectorAll('.enquire-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Thank you for your interest! Our team will contact you shortly.');
+            });
+        });
+
+        document.querySelectorAll('.brochure-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Brochure download will start shortly.');
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.budget-filter')) {
+                document.querySelector('.budget-options').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

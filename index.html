@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateHub - Find Your Dream Property</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 1800-41-99099</span>
+                    <span><i class="fas fa-envelope"></i> support@estatehub.com</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Estate<span>Hub</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#" class="">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="properties.html">Properties</a></li>
+                        <li><a href="sell.html" class="">Sell</a></li>
+                        <li><a href="project.html">Projects</a></li>
+
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="login-btn">Login</button>
+                    <button class="post-property-btn">
+                        <i class="fas fa-plus"></i> Post Property FREE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Your Dream Property</h1>
+                    <p>Search from 2,34,567+ Properties across India</p>
+                    
+                    <div class="search-container">
+                        <div class="search-tabs">
+                            <button class="tab-btn active" data-tab="buy">
+                                <i class="fas fa-home"></i> Buy
+                            </button>
+                            <button class="tab-btn" data-tab="rent">
+                                <i class="fas fa-key"></i> Rent
+                            </button>
+                            <button class="tab-btn" data-tab="commercial">
+                                <i class="fas fa-building"></i> Commercial
+                            </button>
+                            <button class="tab-btn" data-tab="plots">
+                                <i class="fas fa-map-marked-alt"></i> Plots/Land
+                            </button>
+                        </div>
+                        
+                        <div class="search-form">
+                            <div class="search-row">
+                                <div class="search-input-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" placeholder="Enter City, Locality, Project..." class="search-input">
+                                </div>
+                                <select class="property-type-select">
+                                    <option>All Residential</option>
+                                    <option>Apartment/Flat</option>
+                                    <option>Independent House/Villa</option>
+                                    <option>Independent Floor</option>
+                                    <option>Studio Apartment</option>
+                                    <option>Penthouse</option>
+                                </select>
+                                <select class="budget-select">
+                                    <option>Min Budget</option>
+                                    <option>Under 20 Lakhs</option>
+                                    <option>20 - 50 Lakhs</option>
+                                    <option>50 Lakhs - 1 Cr</option>
+                                    <option>1 - 2 Cr</option>
+                                    <option>2 - 5 Cr</option>
+                                    <option>Above 5 Cr</option>
+                                </select>
+                                <button class="search-btn">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-searches">
+                        <span>Quick Searches:</span>
+                        <a href="#">Properties in Delhi</a>
+                        <a href="#">Properties in Mumbai</a>
+                        <a href="#">Properties in Bangalore</a>
+                        <a href="#">Properties in Pune</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="service-cards">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Property Rates & Trends</h3>
+                    <p>Know the price trends in your city</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>EMI Calculator</h3>
+                    <p>Calculate your home loan EMI</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Property Valuation</h3>
+                    <p>Get instant property valuation</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Expert Advice</h3>
+                    <p>Get guidance from real estate experts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Newly Launched Projects</h2>
+                    <p>Discover premium properties in prime locations</p>
+                </div>
+                <a href="#" class="view-all">View All Projects <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="projects-slider">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/luxury1/400/300.jpg" alt="Project Image">
+                        <div class="project-badge">NEW</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>SB Urban Park</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Near Manyata Tech Park, Bangalore</p>
+                        <div class="project-specs">
+                            <span><i class="fas fa-bed"></i> 2-3 BHK</span>
+                            <span><i class="fas fa-expand"></i> 1200-1800 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.97 - 3.7 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 5.2%
+                            </div>
+                        </div>
+                        <button class="enquire-btn">Enquire Now</button>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/luxury2/400/300.jpg" alt="Project Image">
+                        <div class="project-badge featured">FEATURED</div>
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Rosero Elena</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Zirakpur, Chandigarh</p>
+                        <div class="project-specs">
+                            <span><i class="fas fa-bed"></i> 3-4 BHK</span>
+                            <span><i class="fas fa-expand"></i> 1500-2200 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.17 Cr Onwards</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 3.8%
+                            </div>
+                        </div>
+                        <button class="enquire-btn">Enquire Now</button>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/luxury3/400/300.jpg" alt="Project Image">
+                        <div class="rera-tag">RERA Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Godrej Eden Esta</h3>
+                            <div class="project-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Hinjewadi, Pune</p>
+                        <div class="project-specs">
+                            <span><i class="fas fa-bed"></i> 2-3 BHK</span>
+                            <span><i class="fas fa-expand"></i> 1100-1600 sqft</span>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1.49 - 4.13 Cr</div>
+                            <div class="price-change positive">
+                                <i class="fas fa-arrow-up"></i> 4.5%
+                            </div>
+                        </div>
+                        <button class="enquire-btn">Enquire Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Cities -->
+    <section class="popular-cities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Cities</h2>
+                <p>Find properties in India's top cities</p>
+            </div>
+            
+            <div class="cities-grid">
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/delhi/300/200.jpg" alt="Delhi">
+                    <div class="city-overlay">
+                        <h3>Delhi</h3>
+                        <p>12,345 Properties</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/mumbai/300/200.jpg" alt="Mumbai">
+                    <div class="city-overlay">
+                        <h3>Mumbai</h3>
+                        <p>18,567 Properties</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/bangalore/300/200.jpg" alt="Bangalore">
+                    <div class="city-overlay">
+                        <h3>Bangalore</h3>
+                        <p>15,234 Properties</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/pune/300/200.jpg" alt="Pune">
+                    <div class="city-overlay">
+                        <h3>Pune</h3>
+                        <p>9,876 Properties</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/hyderabad/300/200.jpg" alt="Hyderabad">
+                    <div class="city-overlay">
+                        <h3>Hyderabad</h3>
+                        <p>8,543 Properties</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://picsum.photos/seed/chennai/300/200.jpg" alt="Chennai">
+                    <div class="city-overlay">
+                        <h3>Chennai</h3>
+                        <p>7,654 Properties</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Articles & Guides</h2>
+                <p>Expert insights on real estate</p>
+            </div>
+            
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://picsum.photos/seed/article1/400/250.jpg" alt="Article Image">
+                        <div class="article-tag">NEW</div>
+                    </div>
+                    <div class="article-content">
+                        <h3>Complete Guide to Home Loan Process in 2024</h3>
+                        <p>Everything you need to know about getting a home loan, from application to approval</p>
+                        <div class="article-meta">
+                            <span class="article-date"><i class="far fa-calendar"></i> Oct 15, 2023</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 5 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://picsum.photos/seed/article2/400/250.jpg" alt="Article Image">
+                    </div>
+                    <div class="article-content">
+                        <h3>Top 10 Cities for Real Estate Investment</h3>
+                        <p>Discover the most promising real estate markets with high ROI potential</p>
+                        <div class="article-meta">
+                            <span class="article-date"><i class="far fa-calendar"></i> Oct 12, 2023</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 8 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://picsum.photos/seed/article3/400/250.jpg" alt="Article Image">
+                    </div>
+                    <div class="article-content">
+                        <h3>Home Renovation Tips on a Budget</h3>
+                        <p>Transform your space without breaking the bank with these expert tips</p>
+                        <div class="article-meta">
+                            <span class="article-date"><i class="far fa-calendar"></i> Oct 8, 2023</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 6 min read</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Promotion -->
+    <section class="app-promotion">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info">
+                    <h2>Sell or Rent Your Property Faster</h2>
+                    <p>List your property on EstateHub and reach millions of potential buyers and tenants</p>
+                    <ul class="app-features">
+                        <li><i class="fas fa-check-circle"></i> Post Property for FREE</li>
+                        <li><i class="fas fa-check-circle"></i> Get verified buyer leads</li>
+                        <li><i class="fas fa-check-circle"></i> Expert assistance available</li>
+                        <li><i class="fas fa-check-circle"></i> List within 5 minutes</li>
+                    </ul>
+                    <div class="app-buttons">
+                        <button class="post-btn">
+                            <i class="fas fa-plus"></i> Post Property Now
+                        </button>
+                        <button class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Post via WhatsApp
+                        </button>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <img src="https://picsum.photos/seed/mobileapp/350/700.jpg" alt="Mobile App">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest property listings and real estate news delivered to your inbox</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <h3>Estate<span>Hub</span></h3>
+                    </div>
+                    <p class="footer-desc">India's No.1 Real Estate Platform</p>
+                    <p>With over 2 crore+ monthly users and 2.5 lakh+ property listings, EstateHub is the go-to platform for all your real estate needs.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Buy Property</a></li>
+                        <li><a href="#">Rent Property</a></li>
+                        <li><a href="#">Post Property</a></li>
+                        <li><a href="#">Property Rates</a></li>
+                        <li><a href="#">EMI Calculator</a></li>
+                        <li><a href="#">Property Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Our Partners</h4>
+                    <ul>
+                        <li><a href="#">Naukri.com</a></li>
+                        <li><a href="#">Jeevansathi.com</a></li>
+                        <li><a href="#">Shiksha.com</a></li>
+                        <li><a href="#">Brijj.com</a></li>
+                        <li><a href="#">PolicyBazaar</a></li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <h4>Contact Us</h4>
+                        <p><i class="fas fa-phone"></i> 1800-41-99099</p>
+                        <p><i class="fas fa-envelope"></i> support@estatehub.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2023 EstateHub. All Rights Reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Terms of Use</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for subscribing!');
+            e.target.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

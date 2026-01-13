@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateHub - Sell Your Property</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Sell Page Specific Styles */
+        .sell-hero {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://picsum.photos/seed/cityscape/1920/600.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        
+        .sell-hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .sell-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .sell-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .address-input-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .address-input {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .address-submit {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #e63946;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .address-submit:hover {
+            background-color: #d62828;
+        }
+        
+        .sell-benefits {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .benefits-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .benefit-card {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f1f8ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .benefit-icon i {
+            font-size: 2rem;
+            color: #e63946;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+        
+        .benefit-card p {
+            color: #636e72;
+            line-height: 1.6;
+        }
+        
+        .consultation-section {
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .consultation-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+        
+        .consultation-section p {
+            font-size: 1.1rem;
+            color: #636e72;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .schedule-btn {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .schedule-btn:hover {
+            background-color: #d62828;
+        }
+        
+        .sell-process {
+            padding: 80px 0;
+        }
+        
+        .process-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -15px;
+            width: 30px;
+            height: 2px;
+            background-color: #dfe6e9;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: #e63946;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 25px;
+        }
+        
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+        
+        .process-step p {
+            color: #636e72;
+            line-height: 1.6;
+        }
+        
+        .testimonials {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        
+        .testimonial-card {
+            min-width: 350px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #636e72;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: #2d3436;
+        }
+        
+        .author-info p {
+            color: #b2bec3;
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            color: #fdcb6e;
+            margin-bottom: 15px;
+        }
+        
+        .faq-section {
+            padding: 80px 0;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #dfe6e9;
+            padding: 20px 0;
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 1.1rem;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            color: #636e72;
+            line-height: 1.6;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 15px;
+        }
+        
+        @media (max-width: 992px) {
+            .benefits-container,
+            .process-container {
+                flex-wrap: wrap;
+            }
+            
+            .benefit-card,
+            .process-step {
+                flex-basis: calc(50% - 15px);
+            }
+            
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sell-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .sell-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .benefit-card,
+            .process-step {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 1800-41-99099</span>
+                    <span><i class="fas fa-envelope"></i> support@estatehub.com</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Estate<span>Hub</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="properties.html" class="">Properties</a></li>
+                        <li><a href="sell.html" class="">Sell</a></li>
+                        <li><a href="project.html">Projects</a></li>
+                
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="login-btn">Login</button>
+                    <button class="post-property-btn">
+                        <i class="fas fa-plus"></i> Post Property FREE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sell Hero Section -->
+    <section class="sell-hero">
+        <div class="sell-hero-content">
+            <h1>Sell your home for top dollar and save on fees</h1>
+            <p>Our agents will help you get the best price for your home while saving you thousands in commission</p>
+            <div class="address-input-container">
+                <input type="text" class="address-input" placeholder="Enter your street address">
+                <button class="address-submit">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Benefits Section -->
+    <section class="sell-benefits">
+        <div class="container">
+            <div class="benefits-container">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Work with a local expert</h3>
+                    <p>Our agents know your neighborhood inside and out. They'll help you price your home right and market it effectively to attract qualified buyers.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Save thousands in fees</h3>
+                    <p>With our lower commission structure, you can save thousands compared to traditional brokerages. Keep more of your home's equity in your pocket.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Reach more buyers</h3>
+                    <p>Your property will be featured on our website and mobile app, reaching millions of potential buyers. Our marketing strategies ensure maximum exposure.</p>
+                </div>
+            </div>
+            
+            <div class="consultation-section">
+                <h2>Ready to sell your home?</h2>
+                <p>Schedule a free consultation with one of our real estate experts to learn how we can help you get the best price for your property.</p>
+                <button class="schedule-btn">Schedule a consultation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Process Section -->
+    <section class="sell-process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Simple Selling Process</h2>
+                <p>Selling your home has never been easier</p>
+            </div>
+            
+            <div class="process-container">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Free Home Valuation</h3>
+                    <p>Our experts will provide a comprehensive market analysis to determine the optimal price for your property.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Preparation & Staging</h3>
+                    <p>We'll help you prepare your home for sale, from minor repairs to professional staging if needed.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Marketing & Showings</h3>
+                    <p>Your property will be marketed across multiple channels, and we'll handle all showings and open houses.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Negotiation & Closing</h3>
+                    <p>We'll negotiate the best possible offer and guide you through the entire closing process.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Sellers Say</h2>
+                <p>Real experiences from homeowners who sold with EstateHub</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-content">"I sold my home in just 12 days with EstateHub! Their agent was professional, knowledgeable, and got me 8% over my asking price. The best part was saving thousands in commission fees."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/author1/50/50.jpg" alt="Author" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>Sold in Delhi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-content">"As a first-time seller, I was nervous about the process. The EstateHub team guided me through every step and made it seamless. They handled everything from pricing to closing."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/author2/50/50.jpg" alt="Author" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>Sold in Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-content">"I compared several agencies before choosing EstateHub. Their marketing approach was superior, and they brought in multiple offers within the first week. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/author3/50/50.jpg" alt="Author" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Amit Kumar</h4>
+                            <p>Sold in Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about selling with EstateHub</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much does it cost to sell with EstateHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our commission structure is typically 1-2% lower than traditional brokerages, which can save you thousands of dollars on a typical home sale. The exact percentage depends on your property type and location.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does it take to sell a home with EstateHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While market conditions vary, our homes typically sell 20% faster than the market average. Our comprehensive marketing strategy and experienced agents help attract qualified buyers quickly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need to make repairs before selling?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Not necessarily. Our agents will provide guidance on which repairs are worth making to maximize your return. In some cases, we can even help you sell your home as-is.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do you determine the value of my home?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use a combination of automated valuation models, comparative market analysis, and our agents' local expertise to determine the optimal price for your home.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if my home doesn't sell?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If your home doesn't sell within the agreed-upon timeframe, we'll work with you to adjust the marketing strategy or pricing. In some cases, we may offer to purchase your home directly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Promotion -->
+    <section class="app-promotion">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info">
+                    <h2>Sell Your Property with Our Mobile App</h2>
+                    <p>Track your sale, communicate with your agent, and manage documents all from your phone</p>
+                    <ul class="app-features">
+                        <li><i class="fas fa-check-circle"></i> Real-time updates on your property</li>
+                        <li><i class="fas fa-check-circle"></i> Direct messaging with your agent</li>
+                        <li><i class="fas fa-check-circle"></i> Digital document signing</li>
+                        <li><i class="fas fa-check-circle"></i> Schedule showings with ease</li>
+                    </ul>
+                    <div class="app-buttons">
+                        <a href="#" class="app-store-btn">
+                            <i class="fab fa-apple"></i> App Store
+                        </a>
+                        <a href="#" class="google-play-btn">
+                            <i class="fab fa-google-play"></i> Google Play
+                        </a>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <img src="https://picsum.photos/seed/sellapp/350/700.jpg" alt="Mobile App">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Get Home Selling Tips & Market Updates</h2>
+                <p>Subscribe to our newsletter for expert advice on selling your property</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <h3>Estate<span>Hub</span></h3>
+                    </div>
+                    <p class="footer-desc">India's No.1 Real Estate Platform</p>
+                    <p>With over 2 crore+ monthly users and 2.5 lakh+ property listings, EstateHub is the go-to platform for all your real estate needs.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Buy Property</a></li>
+                        <li><a href="#">Rent Property</a></li>
+                        <li><a href="#">Sell Property</a></li>
+                        <li><a href="#">Property Rates</a></li>
+                        <li><a href="#">EMI Calculator</a></li>
+                        <li><a href="#">Property Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Join Us</h4>
+                    <ul>
+                        <li><a href="#">Become an Agent</a></li>
+                        <li><a href="#">Partner With Us</a></li>
+                        <li><a href="#">Advertise With Us</a></li>
+                    </ul>
+                    
+                    <h4>Find Us</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <h4>Contact Us</h4>
+                        <p><i class="fas fa-phone"></i> 1800-41-99099</p>
+                        <p><i class="fas fa-envelope"></i> support@estatehub.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2023 EstateHub. All Rights Reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Terms of Use</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Fair Housing Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for subscribing!');
+            e.target.reset();
+        });
+
+        // Address input submission
+        document.querySelector('.address-submit').addEventListener('click', () => {
+            const address = document.querySelector('.address-input').value;
+            if (address) {
+                alert(`Thank you! We'll analyze your property at: ${address}`);
+            } else {
+                alert('Please enter your address');
+            }
+        });
+
+        // Schedule consultation button
+        document.querySelector('.schedule-btn').addEventListener('click', () => {
+            alert('Thank you for your interest! Our team will contact you shortly to schedule a consultation.');
+        });
+    </script>
+</body>
+</html>
